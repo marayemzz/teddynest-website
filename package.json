@@ -1,0 +1,12 @@
+{
+  "name": "teddynest-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TeddyNest nursery and kindergarten website, in English and Arabic",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "engines": { "node": ">=20" }
+}
