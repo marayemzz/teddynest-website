@@ -39,6 +39,8 @@ export function layout(page, lang, { notFound = false, base } = {}) {
   const h = helpers(page.slug, lang, base);
   const { t, url, up } = h;
   const other = lang === 'ar' ? 'en' : 'ar';
+  // The bear leads the name in reading order, so Arabic uses the mirrored lockup.
+  const logo = lang === 'ar' ? art('logo-ar', 'art-logo') : art('logo');
   const current = page.nav ?? page.slug;
   const title = notFound ? 'Page not found' : t(page.title[0], page.title[1]);
   const desc = t(page.desc[0], page.desc[1]);
@@ -69,7 +71,7 @@ export function layout(page, lang, { notFound = false, base } = {}) {
 <a class="skip" href="#main">${t('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top" data-top>
   <div class="top-in">
-    <a class="logo" href="${url('')}" aria-label="${t('TeddyNest home', 'الصفحة الرئيسية لتيدي نست')}">${art('logo')}</a>
+    <a class="logo" href="${url('')}" aria-label="${t('TeddyNest home', 'الصفحة الرئيسية لتيدي نست')}">${logo}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">${t('Menu', 'القائمة')}</span><i></i><i></i><i></i></button>
     <div class="menu" id="menu">
       <nav aria-label="${t('Main', 'الرئيسية')}"><ul class="nav" data-nav>${links}</ul></nav>
@@ -87,7 +89,7 @@ ${body}
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <a class="logo" href="${url('')}" aria-label="${t('TeddyNest home', 'الصفحة الرئيسية لتيدي نست')}">${art('logo')}</a>
+    <a class="logo" href="${url('')}" aria-label="${t('TeddyNest home', 'الصفحة الرئيسية لتيدي نست')}">${logo}</a>
     <nav aria-label="${t('Explore', 'استكشف')}"><h2>${t('Explore', 'استكشف')}</h2><ul>
       <li><a href="${url('our-school')}">${t('About', 'عن المدرسة')}</a></li>
       <li><a href="${url('programs')}">${t('Programs', 'البرامج')}</a></li>
